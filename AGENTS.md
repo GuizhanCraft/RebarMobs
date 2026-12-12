@@ -7,17 +7,15 @@ RebarMobs is a Minecraft Paper plugin (addon) built on the Rebar framework with 
 ## Stack
 
 - **Language**: Kotlin, minimal Java for Paper PluginLoader
-- **Framework**: Paper, Rebar addon framework, GuizhanLib-KT DSL extensions
-- **Versions**: See `gradle.properties` for all controlled versions (plugin, Minecraft, Rebar, Pylon). Note: Minecraft switched to `YY.major.minor` format in 2026 (e.g. `26.1.2`); the last old-format release was `1.21.11`.
-- **Build**: Gradle with Kotlin DSL, Shadow plugin
-- **Dependencies**: Rebar, Pylon (optional)
+- **JDK**: 25 required (CI runs Temurin 25)
+- **Build**: Gradle Kotlin DSL + Shadow; `shadowJar` is wired into `build` (classifier is empty, so the shaded jar lands in `build/libs/`)
+- **Versions**: all controlled in `gradle.properties` (plugin, Minecraft, Rebar, Pylon). Minecraft uses `YY.major.minor` format (e.g. `26.3`); the old `1.21.x` format is obsolete
 
 ## Commands
 
-- Build and package: `./gradlew clean shadowJar`
-- Format code: `./gradlew spotlessApply` (mandatory before finishing any code changes)
-- Kotlin lint: ktlint (via Spotless)
-- Java lint: Google Java Format AOSP (via Spotless)
+- Build and package: `./gradlew clean build`
+- Format code: `./gradlew spotlessApply` (mandatory before finishing any code change; also verify type safety with `./gradlew clean build` after code changes)
+- Lint via Spotless: ktlint (Kotlin), Google Java Format AOSP (Java)
 
 ## Conventions
 
@@ -31,7 +29,6 @@ RebarMobs is a Minecraft Paper plugin (addon) built on the Rebar framework with 
 
 ### Code Style
 
-- Run `./gradlew spotlessApply` before finishing any work involving code changes
 - Minimal changes; preserve public APIs
 - New functions: single-purpose, colocated with related code
 
@@ -92,12 +89,10 @@ For the full upstream API reference, call `skill(name="rebar")` when you need to
 ## Rules
 
 - **Never suppress type errors** with unsafe casts or suppression annotations unless absolutely unavoidable
-- **Build verification**: Run `./gradlew clean shadowJar` after code changes to verify type safety
 - **No external dependencies** without justification
 - **Tests/lint**: Only create when explicitly requested
 - **i18n changes**: Only modify `en.yml`; other locales are community-maintained
 - **Player heads**: Store in `PlayerHead` enum with the hash part in texture URL
-- **Consult upstream source**: Before implementing new items, blocks, or entities, load the `rebar` skill and check the upstream interfaces. Do not reinvent boilerplate that Rebar already provides
 
 ## Resources
 

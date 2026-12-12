@@ -6,6 +6,7 @@
 |--------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `RebarItem`        | [`item/RebarItem.kt`](https://github.com/pylonmc/rebar/blob/master/rebar/src/main/kotlin/io/github/pylonmc/rebar/item/RebarItem.kt)                               | Base class for all custom items. Each instance wraps exactly one `ItemStack`; the instance's state and operations are scoped to that stack. Must have a single `ItemStack` constructor. |
 | `RebarItemSchema`  | [`item/RebarItemSchema.kt`](https://github.com/pylonmc/rebar/blob/master/rebar/src/main/kotlin/io/github/pylonmc/rebar/item/RebarItemSchema.kt)                   | Static item definition (key, template stack, class, optional block key).                                                                                                                |
+| `RebarItemRegistrationContext` | [`item/RebarItemRegistrationContext.kt`](https://github.com/pylonmc/rebar/blob/master/rebar/src/main/kotlin/io/github/pylonmc/rebar/item/RebarItemRegistrationContext.kt) | Returned by `RebarItem.register()` for post-registration setup (guide page, linked block, hiding). |
 | `ItemStackBuilder` | [`item/builder/ItemStackBuilder.kt`](https://github.com/pylonmc/rebar/blob/master/rebar/src/main/kotlin/io/github/pylonmc/rebar/item/builder/ItemStackBuilder.kt) | Builder for creating item stacks with Rebar metadata. Use `ItemStackBuilder.rebar(material, key)` to create a base Rebar item.                                                          |
 
 ## RebarItem Key Methods
@@ -22,7 +23,7 @@
 
 | Method          | Signature                                           | Description                                                                                                    |
 |-----------------|-----------------------------------------------------|----------------------------------------------------------------------------------------------------------------|
-| `register()`    | `fun register(itemClass, template, rebarBlockKey?)` | Registers a new item type                                                                                      |
+| `register()`    | `fun register(itemClass, template): RebarItemRegistrationContext` | Registers a new item type. The `rebarBlockKey` parameter was **removed in 0.47** — link the item to its block by chaining the returned context: `.withBlock(key)` (block already registered) or `.withBlock(blockClass)` (registers the block with the same key). Example: `RebarItem.register(MyItem::class.java, stack).withBlock(MyBlock::class.java)`. |
 | `fromStack()`   | `fun fromStack(stack): RebarItem?`                  | Grab the possible RebarItem instance from ItemStack. Can pass the actual class reference for `as?` conversion. |
 | `isRebarItem()` | `fun isRebarItem(stack): Boolean`                   | Checks if stack is a Rebar item. Cannot check actual class type.                                               |
 

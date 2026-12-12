@@ -11,6 +11,8 @@ description: Rebar Minecraft Paper plugin framework API reference. Use when impl
 2. For detailed interface lists, read the reference files in this skill
 3. Do not write code that duplicates what Rebar already provides
 
+Reference matches Rebar **0.47.0-26.3** (December 2026). Verify against the pinned tag if unsure.
+
 ## Reference Files
 
 | Topic | File | When to read |
@@ -27,6 +29,7 @@ description: Rebar Minecraft Paper plugin framework API reference. Use when impl
 | `RebarBlock` | [`block/RebarBlock.kt`](https://github.com/pylonmc/rebar/blob/master/rebar/src/main/kotlin/io/github/pylonmc/rebar/block/RebarBlock.kt) | Base class for all custom blocks. Each instance wraps exactly one `Block` provided in constructor. Two constructors required: `(Block, BlockCreateContext)` and `(Block, PersistentDataContainer)`. |
 | `RebarEntity` | [`entity/RebarEntity.kt`](https://github.com/pylonmc/rebar/blob/master/rebar/src/main/kotlin/io/github/pylonmc/rebar/entity/RebarEntity.kt) | Base class for all custom entities. Each instance wraps exactly one `Entity` provided in constructor. You are responsible for spawning.                                                             |
 | `RebarItemSchema` | [`item/RebarItemSchema.kt`](https://github.com/pylonmc/rebar/blob/master/rebar/src/main/kotlin/io/github/pylonmc/rebar/item/RebarItemSchema.kt) | Static item definition (key, template, class, optional block key).                                                                                                                                  |
+| `RebarItemRegistrationContext` | [`item/RebarItemRegistrationContext.kt`](https://github.com/pylonmc/rebar/blob/master/rebar/src/main/kotlin/io/github/pylonmc/rebar/item/RebarItemRegistrationContext.kt) | Returned by `RebarItem.register()`. Chainable shorthands: `withGuidePage(page)`, `withBlock(key)` / `withBlock(blockClass)`, `withInfoPage`, `hideFromGuide()`, `hideFromGuideUnlessAdmin()`. |
 | `RebarBlockSchema` | [`block/RebarBlockSchema.kt`](https://github.com/pylonmc/rebar/blob/master/rebar/src/main/kotlin/io/github/pylonmc/rebar/block/RebarBlockSchema.kt) | Static block definition (key, material, class).                                                                                                                                                     |
 | `RebarEntitySchema` | [`entity/RebarEntitySchema.kt`](https://github.com/pylonmc/rebar/blob/master/rebar/src/main/kotlin/io/github/pylonmc/rebar/entity/RebarEntitySchema.kt) | Static entity definition (key, entity class, RebarEntity class, persistence).                                                                                                                       |
 | `RebarAddon` | [`addon/RebarAddon.kt`](https://github.com/pylonmc/rebar/blob/master/rebar/src/main/kotlin/io/github/pylonmc/rebar/addon/RebarAddon.kt) | Addon interface all add-ons must implement.                                                                                                                                                         |

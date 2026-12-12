@@ -31,7 +31,7 @@
 
 | Method | Signature | Description |
 |--------|-----------|-------------|
-| `register()` | `fun register(key, material, blockClass)` | Registers a new block type |
+| `register()` | `fun register(blockClass, material, key)` | Registers a new block type. Parameter order **swapped in 0.47** (was `key, material, blockClass`). |
 | `Block.rebarBlock` | `val Block.rebarBlock: RebarBlock?` | Extension to get the RebarBlock at a Block position |
 | `Block.isVanillaBlock` | `val Block.isVanillaBlock: Boolean` | Checks if a Block is a vanilla block (no RebarBlock) |
 
@@ -55,7 +55,7 @@ Implement these to add behavior to your block. Rebar auto-registers companion ob
 | `RebarProcessor` | `RebarProcessor.kt` | Processing machine with progress. `process()`, `onProcessFinish()`, `onProcessTick()`. |
 | `RebarRecipeProcessor` | `RebarRecipeProcessor.kt` | Recipe-based processor. `onCraftFinish()`, `onCraftTick()`. |
 | `RebarMultiblock` | `RebarMultiblock.kt` | Multiblock structure. `isFormed()`, `onForm()`, `onBreak()`. |
-| `RebarSimpleMultiblock` | `RebarSimpleMultiblock.kt` | Simple multiblock with center block. |
+| `SimpleRebarMultiblock` | `SimpleRebarMultiblock.kt` | Simple multiblock. Implement the abstract `val structure: MultiblockStructure` (builder: `add(x, y, z, materials...)`, `setOrigin(...)`, `enableSymmetryX/Y/Z()`; note `add` rejects the origin and labels are rejected when symmetry is enabled); `components` derives from `structure.components`. Label lookups: `getMultiblockBlock(label)`, `getMultiblockComponent(label)`, `getMultiblockComponentOrThrow(clazz, label)`. Set direction via `DirectionalRebarBlock.facing` in the create constructor (`facing = context.facing`). |
 | `RebarCulledBlock` | `RebarCulledBlock.kt` | Culling block (hide when adjacent to same type). |
 | `RebarGroupCulledBlock` | `RebarGroupCulledBlock.kt` | Group-based culling. |
 | `RebarEntityCulledBlock` | `RebarEntityCulledBlock.kt` | Entity-based culling. |
@@ -106,7 +106,7 @@ Implement these to add behavior to your block. Rebar auto-registers companion ob
 | `RebarBlockPlaceEvent` | `event/RebarBlockPlaceEvent.kt` | Block is placed |
 | `RebarBlockBreakEvent` | `event/RebarBlockBreakEvent.kt` | Block is broken |
 | `RebarBlockLoadEvent` | `event/RebarBlockLoadEvent.kt` | Block is loaded from disk |
-| `RebarBlockUnloadEvent` | `event/RebarBlockUnloadEvent.kt` | Block is unloaded |
+| `RebarBlockUnloadEvent` | `event/RebarBlockUnloadEvent.kt` | Block is unloaded. Also fired during server shutdown / plugin unload since 0.46.2 (previously skipped at shutdown). |
 | `RebarBlockSerializeEvent` | `event/RebarBlockSerializeEvent.kt` | Block is being saved |
 | `RebarBlockDeserializeEvent` | `event/RebarBlockDeserializeEvent.kt` | Block is being loaded |
 | `PreRebarBlockPlaceEvent` | `event/PreRebarBlockPlaceEvent.kt` | Before block is placed (cancellable) |
