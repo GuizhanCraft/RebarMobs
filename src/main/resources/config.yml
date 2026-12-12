@@ -3,15 +3,13 @@ auto-update:
   # Default: true
   enabled: true
 
-  # Update check interval in days
-  # The update check will only run if the days since last check exceeds this value
-  # Set to 0 or negative values to check on every startup
-  # Default: 1
-  interval-days: 1
-
   # Whether to download the new version.
-  # Disabling will only notify in console and every op.
+  # Disabling will only notify in console.
   download: true
+
+  # How often (in days) to re-check for updates while the server is running.
+  # Default: 1
+  check-interval-days: 1
 
 # Mob Heads config
 # Only applies to the mob heads added by this addon.

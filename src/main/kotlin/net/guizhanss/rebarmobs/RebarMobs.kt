@@ -1,6 +1,8 @@
 package net.guizhanss.rebarmobs
 
 import net.guizhanss.guizhanlib.rebar.addon.AbstractAddon
+import net.guizhanss.guizhanlib.updater.GuizhanResourcesUpdater
+import net.guizhanss.guizhanlib.updater.UpdaterConfig
 import net.guizhanss.rebarmobs.commands.RebarMobsCommands
 import net.guizhanss.rebarmobs.config.RebarMobsConfig
 import net.guizhanss.rebarmobs.guide.RebarMobsPages
@@ -24,6 +26,8 @@ class RebarMobs : AbstractAddon() {
 
         configs = RebarMobsConfig(this)
 
+        setupAutoUpdate()
+
         RebarMobsPages
         RebarMobsItems
         RebarMobsRecipes
@@ -38,6 +42,22 @@ class RebarMobs : AbstractAddon() {
 
     private fun setupListeners() {
         server.pluginManager.registerEvents(MobHeadListener(), this)
+    }
+
+    private fun setupAutoUpdate() {
+        if (!configs.autoUpdateEnabled.value) return
+        val updaterConfig = UpdaterConfig.builder()
+            .checkOnly(!configs.autoUpdateDownload.value)
+            .build()
+        // start() is a one-shot check, so periodic re-checking means re-invoking it on a timer
+        server.scheduler.runTaskTimer(
+            this,
+            Runnable {
+                GuizhanResourcesUpdater.start(this, file, "RebarMobs", "dev", updaterConfig)
+            },
+            1L,
+            maxOf(1, configs.autoUpdateCheckIntervalDays.value) * 24L * 60 * 60 * 20,
+        )
     }
 
     private fun setupMetrics() {

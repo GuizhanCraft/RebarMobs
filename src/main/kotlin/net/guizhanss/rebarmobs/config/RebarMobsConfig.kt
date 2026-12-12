@@ -10,7 +10,7 @@ class RebarMobsConfig(
     plugin: RebarMobs,
 ) {
     lateinit var autoUpdateEnabled: ConfigField<Boolean>
-    lateinit var autoUpdateIntervalDays: ConfigField<Int>
+    lateinit var autoUpdateCheckIntervalDays: ConfigField<Int>
     lateinit var autoUpdateDownload: ConfigField<Boolean>
     lateinit var mobHeadsConfig: ConfigField<MobHeadsConfig>
     lateinit var mobLassoAmbientEnabled: ConfigField<Boolean>
@@ -20,7 +20,7 @@ class RebarMobsConfig(
     private val config =
         yamlConfig(plugin, "config.yml") {
             autoUpdateEnabled = boolean("auto-update.enabled", true)
-            autoUpdateIntervalDays = int("auto-update.interval-days", 1)
+            autoUpdateCheckIntervalDays = int("auto-update.check-interval-days", 1)
             autoUpdateDownload = boolean("auto-update.download", true)
             mobHeadsConfig = custom {
                 it.getConfigurationSection("mob-heads").loadMobHeadsConfig()
