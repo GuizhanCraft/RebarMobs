@@ -84,6 +84,10 @@ configure<com.diffplug.gradle.spotless.SpotlessExtension> {
     }
 }
 
+tasks.build {
+    dependsOn(tasks.shadowJar)
+}
+
 tasks.shadowJar {
     fun doRelocate(from: String, to: String? = null) {
         val last = to ?: from.split(".").last()
