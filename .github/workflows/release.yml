@@ -206,11 +206,19 @@ jobs:
           }
           EOF
 
+          python3 -m json.tool payload.json > /dev/null || {
+            echo "Error: payload.json is not valid JSON"
+            cat payload.json
+            exit 1
+          }
+
       - name: Upload to Guizhan Resources
         run: |
+          # --form-string, not -F: -F splits the value on ';' and ',', which truncates
+          # the JSON whenever a commit subject contains them.
           HTTP_RESPONSE=$(curl -w "\n%{http_code}" -X POST "${{ vars.GUIZHAN_RESOURCES_BASE_URL }}/api/v1/projects/${{ vars.GUIZHAN_RESOURCES_PROJECT_ID }}/versions" \
             -H "Authorization: Bearer ${{ secrets.GUIZHAN_RESOURCES_TOKEN }}" \
-            -F "data=$(cat payload.json)" \
+            --form-string "data=$(cat payload.json)" \
             -F "${{ steps.filename.outputs.filename }}=@${{ steps.filename.outputs.jar_path }};type=application/java-archive")
           HTTP_STATUS=$(echo "$HTTP_RESPONSE" | tail -n 1)
           RESPONSE_BODY=$(echo "$HTTP_RESPONSE" | sed '$d')
