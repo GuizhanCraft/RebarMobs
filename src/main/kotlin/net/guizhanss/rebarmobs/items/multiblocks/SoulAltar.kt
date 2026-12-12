@@ -1,11 +1,11 @@
 package net.guizhanss.rebarmobs.items.multiblocks
 
 import io.github.pylonmc.rebar.block.BlockStorage
+import io.github.pylonmc.rebar.block.MultiblockStructure
 import io.github.pylonmc.rebar.block.RebarBlock
 import io.github.pylonmc.rebar.block.context.BlockBreakContext
 import io.github.pylonmc.rebar.block.context.BlockCreateContext
 import io.github.pylonmc.rebar.block.interfaces.SimpleRebarMultiblock
-import io.github.pylonmc.rebar.block.interfaces.SimpleRebarMultiblock.MultiblockComponent
 import io.github.pylonmc.rebar.item.RebarItem
 import io.papermc.paper.event.block.BlockBreakBlockEvent
 import net.guizhanss.guizhanlib.kt.rebar.items.MainHandInteractRebarBlockHandler
@@ -19,7 +19,6 @@ import org.bukkit.block.Block
 import org.bukkit.event.player.PlayerInteractEvent
 import org.bukkit.inventory.ItemStack
 import org.bukkit.persistence.PersistentDataContainer
-import org.joml.Vector3i
 
 class SoulAltar :
     RebarBlock,
@@ -31,18 +30,15 @@ class SoulAltar :
 
     constructor(block: Block, pdc: PersistentDataContainer) : super(block, pdc)
 
-    override val components: Map<Vector3i, MultiblockComponent>
-        get() =
-            mapOf(
-                Vector3i(1, 0, 0) to MultiblockComponent.of(Material.QUARTZ_BLOCK),
-                Vector3i(-1, 0, 0) to MultiblockComponent.of(Material.QUARTZ_BLOCK),
-                Vector3i(0, 0, 1) to MultiblockComponent.of(Material.QUARTZ_BLOCK),
-                Vector3i(0, 0, -1) to MultiblockComponent.of(Material.QUARTZ_BLOCK),
-                Vector3i(1, 0, 1) to MultiblockComponent.of(Material.OBSIDIAN),
-                Vector3i(1, 0, -1) to MultiblockComponent.of(Material.OBSIDIAN),
-                Vector3i(-1, 0, 1) to MultiblockComponent.of(Material.OBSIDIAN),
-                Vector3i(-1, 0, -1) to MultiblockComponent.of(Material.OBSIDIAN),
-            )
+    override val structure: MultiblockStructure = MultiblockStructure()
+        .add(1, 0, 0, Material.QUARTZ_BLOCK)
+        .add(-1, 0, 0, Material.QUARTZ_BLOCK)
+        .add(0, 0, 1, Material.QUARTZ_BLOCK)
+        .add(0, 0, -1, Material.QUARTZ_BLOCK)
+        .add(1, 0, 1, Material.OBSIDIAN)
+        .add(1, 0, -1, Material.OBSIDIAN)
+        .add(-1, 0, 1, Material.OBSIDIAN)
+        .add(-1, 0, -1, Material.OBSIDIAN)
 
     override fun onMainHandInteractedWith(event: PlayerInteractEvent) {
         val item = event.item ?: return

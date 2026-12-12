@@ -213,8 +213,8 @@ object RebarMobsItems : RebarItemRegistry(RebarMobs.instance()) {
         val stack = ItemStackBuilder.rebar(head.createHeadItem(), nsKey).build()
 
         MOB_HEADS[entityType] = stack
-        RebarItem.register<MobHead.Item>(stack, nsKey)
-        RebarBlock.register<MobHead>(nsKey, Material.PLAYER_HEAD)
+        RebarItem.register<MobHead.Item>(stack).withBlock(nsKey)
+        RebarBlock.register<MobHead>(Material.PLAYER_HEAD, nsKey)
 
         RebarMobsPages.MOB_HEADS.addItem(stack)
 
