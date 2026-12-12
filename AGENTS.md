@@ -11,6 +11,10 @@ RebarMobs is a Minecraft Paper plugin (addon) built on the Rebar framework with 
 - **Build**: Gradle Kotlin DSL + Shadow; `shadowJar` is wired into `build` (classifier is empty, so the shaded jar lands in `build/libs/`)
 - **Versions**: all controlled in `gradle.properties` (plugin, Minecraft, Rebar, Pylon). Minecraft uses `YY.major.minor` format (e.g. `26.3`); the old `1.21.x` format is obsolete
 
+## Kotlin Runtime Rule
+
+The Kotlin stdlib/reflect runtime MUST come from Rebar's library loader (delivered via `join-classpath`); do not load our own copy through `RebarMobsLoader` (`paperLibrary(...)` etc.). Verified 2026-12-12: any self-loaded stdlib — even the same version — crashes at startup with `LinkageError: loader constraint violation ... kotlin.jvm.functions.Function2`, because Rebar itself loads Kotlin and passes Kotlin function types across the plugin boundary (e.g. the command DSL). Therefore keep the Kotlin Gradle plugin version in sync with Rebar's *runtime* stdlib: Rebar 0.47.0-26.3 ships `kotlin-stdlib 2.3.21` (its `paper-libraries.json`; its build script says 2.3.0, the published runtime wins), so the plugin here is `2.3.21`. Decoupling or upgrading further requires changes on the Rebar / guizhanlib-kt side first.
+
 ## Commands
 
 - Build and package: `./gradlew clean build`

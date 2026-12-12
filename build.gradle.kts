@@ -11,11 +11,11 @@ val effectiveRebarVersion = if (rebarSnapshot) rebarSnapshotVersion else rebarVe
 val pylonVersion = providers.gradleProperty("pylon.version").get()
 
 plugins {
-    kotlin("jvm") version "2.3.0"
+    kotlin("jvm") version "2.3.21"
     id("com.gradleup.shadow") version "9.6.1"
     id("de.eldoria.plugin-yml.paper") version "0.9.0"
     id("xyz.jpenilla.run-paper") version "3.1.0"
-    id("com.diffplug.spotless") version "8.11.0"
+    id("com.diffplug.spotless") version "8.12.0"
 }
 
 repositories {
@@ -34,8 +34,8 @@ dependencies {
         testImplementation(dependencyNotation)
     }
 
-    compileOnly(kotlin("stdlib")) // loaded through library loader
-    compileOnly(kotlin("reflect")) // loaded through library loader
+    compileOnly(kotlin("stdlib"))
+    compileOnly(kotlin("reflect"))
     compileOnlyAndTestImpl("io.papermc.paper:paper-api:$minecraftVersion.build.+")
     compileOnlyAndTestImpl("io.github.pylonmc:rebar:$effectiveRebarVersion")
 //    compileOnlyAndTestImpl("io.github.pylonmc:pylon:$pylonVersion")

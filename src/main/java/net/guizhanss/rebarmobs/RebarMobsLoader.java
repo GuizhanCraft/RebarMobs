@@ -21,6 +21,10 @@ public class RebarMobsLoader implements PluginLoader {
                                 MavenLibraryResolver.MAVEN_CENTRAL_DEFAULT_MIRROR)
                         .build());
 
+        // Intentionally declares no dependencies: Kotlin stdlib/reflect must come from
+        // Rebar's library loader (join-classpath) — see "Kotlin Runtime Rule" in AGENTS.md.
+        // Loading our own copy causes a loader constraint violation on kotlin.jvm.functions.*
+        // whenever a lambda crosses the rebar API boundary.
         classpathBuilder.addLibrary(resolver);
     }
 }
